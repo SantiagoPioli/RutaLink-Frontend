@@ -399,6 +399,8 @@ a {
   border: 1px solid #e9edf2;
   border-radius: 12px;
   overflow: hidden;
+  /* Evita que la tabla ancha agrande el ancho de la página. */
+  contain: paint;
 }
 
 .dashboard__section-header {
@@ -1111,5 +1113,142 @@ a {
 
   .form-actions .button {
     width: 100%;
+  }
+}
+
+/* MENU MOVIL CON BOTON HAMBURGUESA */
+
+.navbar__menu {
+  display: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: 1px solid #dce2e9;
+  border-radius: 8px;
+  background: #fff;
+  color: #263448;
+}
+
+.navbar__menu:hover {
+  background: #f1f5fa;
+}
+
+.sidebar__close {
+  display: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  margin-left: auto;
+  border: 1px solid #2b3e55;
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+}
+
+.sidebar__close:hover {
+  background: #203650;
+}
+
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  border: 0;
+  background: rgba(9, 18, 30, 0.55);
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(290px, 85vw);
+    height: 100dvh;
+    padding: 22px 18px;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0s linear 0.25s;
+    z-index: 40;
+  }
+
+  .sidebar.sidebar--open {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.25s ease, visibility 0s;
+  }
+
+  .sidebar__brand {
+    margin-bottom: 32px;
+  }
+
+  .sidebar__close {
+    display: grid;
+  }
+
+  .sidebar__section-title,
+  .sidebar__bottom {
+    display: block;
+  }
+
+  .sidebar__nav {
+    flex-direction: column;
+    overflow: visible;
+    margin-top: 16px;
+  }
+
+  .sidebar__link {
+    flex-shrink: 1;
+    padding: 12px 10px;
+    font-size: 13px;
+  }
+
+  .sidebar-overlay {
+    display: block;
+  }
+
+  .app-main {
+    margin-left: 0;
+  }
+
+  .navbar {
+    height: 64px;
+    gap: 10px;
+    padding: 0 16px;
+  }
+
+  .navbar__menu {
+    display: grid;
+  }
+
+  .navbar__breadcrumb {
+    flex: 1;
+    min-width: 0;
+    gap: 0;
+  }
+
+  .navbar__breadcrumb span {
+    display: none;
+  }
+
+  .navbar__breadcrumb strong {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .navbar__actions {
+    flex-shrink: 0;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar__search {
+    display: none;
   }
 }

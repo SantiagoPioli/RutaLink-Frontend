@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Search, Bell } from "lucide-react";
+import { Search, Bell, Menu, X } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 const pageNames = {
@@ -10,7 +10,7 @@ const pageNames = {
   "/operaciones": "Mis operaciones",
 };
 
-function Navbar() {
+function Navbar({ isMenuOpen, onMenuToggle }) {
   const location = useLocation();
   const navigate = useNavigate();
   const [searchText, setSearchText] = useState("");
@@ -30,6 +30,25 @@ function Navbar() {
 
   return (
     <header className="navbar">
+      <button
+        type="button"
+        className="navbar__menu"
+        aria-label={
+          isMenuOpen
+            ? "Cerrar menú de navegación"
+            : "Abrir menú de navegación"
+        }
+        aria-expanded={isMenuOpen}
+        aria-controls="main-sidebar"
+        onClick={onMenuToggle}
+      >
+        {isMenuOpen ? (
+          <X size={22} aria-hidden="true" />
+        ) : (
+          <Menu size={22} aria-hidden="true" />
+        )}
+      </button>
+
       <nav className="navbar__breadcrumb" aria-label="Migas de pan">
         <span>Panel de gestión</span>
         <span aria-hidden="true">/</span>

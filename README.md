@@ -58,6 +58,7 @@ npm run lint     # ejecuta el linter
 - **Publicar carga:** formulario controlado con validaciones; al enviarlo, la carga se agrega al contexto y se muestra su detalle.
 - **Mis operaciones:** resumen por estado y cambio de estado de cada carga. Los cambios se guardan en el navegador.
 - **Navegación:** rutas para todas las páginas, breadcrumb dinámico y página 404.
+- **Menú móvil:** botón hamburguesa en el navbar hasta 700 px, con panel lateral, overlay y cierre mediante botón o tecla Escape.
 
 ## Rutas principales
 
