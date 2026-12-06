@@ -66,11 +66,11 @@ function Operaciones() {
             <tbody>
               {loads.map((load) => (
                 <tr key={load.id}>
-                  <td>
+                  <td data-label="ID de carga">
                     <strong className="load-id">{load.id}</strong>
                   </td>
 
-                  <td>
+                  <td data-label="Origen / destino">
                     <div className="load-route">
                       <span>{load.origin}</span>
                       <span className="load-route__destination">
@@ -79,14 +79,14 @@ function Operaciones() {
                     </div>
                   </td>
 
-                  <td>{load.cargo}</td>
-                  <td>{formatDate(load.date)}</td>
+                  <td data-label="Mercadería">{load.cargo}</td>
+                  <td data-label="Fecha">{formatDate(load.date)}</td>
 
-                  <td>
+                  <td data-label="Estado actual">
                     <LoadStatusBadge status={load.status} />
                   </td>
 
-                  <td>
+                  <td data-label="Cambiar estado">
                     <label
                       htmlFor={`status-${load.id}`}
                       className="sr-only"
@@ -110,7 +110,7 @@ function Operaciones() {
                     </select>
                   </td>
 
-                  <td>
+                  <td data-label="Detalle">
                     <Link
                       to={`/cargas/${load.id}`}
                       className="table-link"

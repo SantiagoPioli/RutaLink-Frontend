@@ -64,11 +64,11 @@ function Dashboard() {
               {recentLoads.length > 0 ? (
                 recentLoads.map((load) => (
                   <tr key={load.id}>
-                    <td>
+                    <td data-label="ID de carga">
                       <strong className="load-id">{load.id}</strong>
                     </td>
 
-                    <td>
+                    <td data-label="Origen / destino">
                       <div className="load-route">
                         <span>
                           <MapPin size={14} aria-hidden="true" />
@@ -81,15 +81,15 @@ function Dashboard() {
                       </div>
                     </td>
 
-                    <td>{load.cargo}</td>
-                    <td>{load.truck}</td>
-                    <td>{formatDate(load.date)}</td>
+                    <td data-label="Mercadería">{load.cargo}</td>
+                    <td data-label="Vehículo">{load.truck}</td>
+                    <td data-label="Fecha">{formatDate(load.date)}</td>
 
-                    <td>
+                    <td data-label="Estado">
                       <LoadStatusBadge status={load.status} />
                     </td>
 
-                    <td>
+                    <td data-label="Acciones">
                       <Link
                         to={`/cargas/${load.id}`}
                         className="load-action"

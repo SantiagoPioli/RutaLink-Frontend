@@ -440,7 +440,8 @@ a {
   border-collapse: collapse;
   width: 100%;
   text-align: left;
-  white-space: nowrap;
+  /* Permite que el texto se ajuste antes de que la tabla desborde. */
+  white-space: normal;
 }
 
 .loads-table th {
@@ -449,6 +450,7 @@ a {
   font-size: 10px;
   font-weight: 600;
   padding: 14px 18px;
+  white-space: nowrap;
 }
 
 .loads-table td {
@@ -465,6 +467,7 @@ a {
 .load-id {
   color: #246bfe;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .load-route {
@@ -491,6 +494,7 @@ a {
   padding: 6px 9px;
   font-size: 10px;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .status--buscando-transporte {
@@ -1023,6 +1027,101 @@ a {
 
 .table-link:hover {
   text-decoration: underline;
+}
+
+/* TABLAS EN TARJETAS PARA PANTALLAS ANGOSTAS
+   Con el sidebar fijo, el ancho útil es menor que el de la ventana:
+   por eso las tablas se apilan antes de que las últimas columnas
+   (fecha, estado, acciones) queden fuera de la vista. */
+
+@media (max-width: 1280px) {
+  .loads-table-wrapper {
+    overflow-x: visible;
+  }
+
+  .loads-table {
+    white-space: normal;
+  }
+
+  .loads-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  .loads-table,
+  .loads-table tbody,
+  .loads-table tr,
+  .loads-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .loads-table tbody tr {
+    padding: 14px 16px;
+    border-bottom: 1px solid #edf0f4;
+  }
+
+  .loads-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .loads-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 7px 0;
+    border-bottom: none;
+    text-align: right;
+  }
+
+  .loads-table td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    color: #5f6c7d;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .loads-table td:first-child {
+    padding-top: 0;
+  }
+
+  .loads-table td:last-child {
+    padding-bottom: 0;
+  }
+
+  .loads-table td[colspan] {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .loads-table td[colspan]::before {
+    content: none;
+  }
+
+  .loads-table .load-route {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .loads-table .load-route__destination {
+    padding-left: 0;
+  }
+
+  .loads-table .table-select {
+    max-width: 100%;
+    min-width: 0;
+  }
 }
 
 /* RESPONSIVE DE LAS PANTALLAS NUEVAS */

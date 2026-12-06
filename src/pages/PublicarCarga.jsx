@@ -143,10 +143,7 @@ function PublicarCarga() {
 
       <section className="form-card" aria-labelledby="form-title">
         <h2 id="form-title">Datos de la carga</h2>
-        <p className="form-note">
-          Los campos marcados con * son obligatorios. Los datos se guardan
-          localmente en este navegador.
-        </p>
+
 
         <form onSubmit={handleSubmit} noValidate>
           <div className="form-grid">
