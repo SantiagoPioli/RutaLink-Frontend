@@ -21,34 +21,6 @@ Demostrar el uso de los conceptos trabajados durante el curso:
 - Diseño responsivo adaptable a móviles, tablets y computadoras.
 - Accesibilidad básica: HTML semántico, etiquetas en formularios, buen contraste y foco visible.
 
-## Tecnologías utilizadas
-
-- [React 19](https://react.dev/)
-- [Vite 8](https://vite.dev/)
-- [React Router DOM 7](https://reactrouter.com/)
-- [Lucide React](https://lucide.dev/) para los íconos
-- CSS puro con Flexbox, Grid y media queries
-- `localStorage` para simular la persistencia de datos
-
-## Instalación y ejecución
-
-Requisitos: Node.js 20 o superior y npm.
-
-```bash
-npm install
-npm run dev
-```
-
-La aplicación se abre por defecto en `http://localhost:5173`.
-
-### Scripts disponibles
-
-```bash
-npm run dev      # inicia el servidor de desarrollo
-npm run build    # genera la versión de producción en dist/
-npm run preview  # previsualiza la versión de producción
-npm run lint     # ejecuta el linter
-```
 
 ## Funcionalidades
 
@@ -72,7 +44,7 @@ npm run lint     # ejecuta el linter
 
 ## Estructura del proyecto
 
-```text
+```
 src/
 ├── components/     Componentes reutilizables (Navbar, Sidebar, StatCard, LoadStatusBadge)
 ├── context/        LoadsContext con el estado global de las cargas
@@ -84,46 +56,11 @@ src/
 └── main.jsx        Punto de entrada de React
 ```
 
-## Datos de prueba
-
-Las cargas iniciales están en `src/data/mockData.js`. Las cargas publicadas y los cambios de estado se guardan con la clave `rutalink-loads` en `localStorage`.
-
-Para volver a los datos iniciales, se puede ejecutar en la consola del navegador:
-
-```js
-localStorage.removeItem("rutalink-loads");
-location.reload();
-```
-
-## Despliegue en Vercel
-
-El proyecto incluye un archivo `vercel.json` con una reescritura hacia `index.html`, necesaria para que las rutas de React Router funcionen al recargar o entrar directamente a una URL como `/cargas/RL-001`.
-
-Pasos para desplegar:
-
-1. Subir el proyecto a un repositorio de GitHub.
-2. Entrar a [Vercel](https://vercel.com/) y elegir **Add New → Project**.
-3. Importar el repositorio.
-4. Mantener la configuración detectada automáticamente:
-   - Framework Preset: **Vite**
-   - Build Command: `npm run build`
-   - Output Directory: `dist`
-5. Presionar **Deploy**.
-
-También se puede desplegar desde la terminal con Vercel CLI:
-
-```bash
-npm install -g vercel
-vercel
-```
 
 ## Dificultades encontradas
 
-- **Persistencia sin backend:** se resolvió con `localStorage` dentro del contexto, contemplando el caso de datos guardados previamente.
 - **Filtros y URL:** fue necesario sincronizar los filtros con `useSearchParams` para que la búsqueda sea compartible y se conserve al recargar.
 - **Tablas en pantallas chicas:** las tablas del dashboard y de operaciones usan un contenedor con desplazamiento horizontal para evitar que toda la página se desborde.
 - **Fechas:** se unificó el formato de las fechas en una función auxiliar para mostrar `dd/mm/aaaa` a partir del valor de los inputs `date`.
 
-## Autor
 
-Trabajo práctico final del curso de Frontend.
