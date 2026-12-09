@@ -1,6 +1,6 @@
 # RutaLink
 
-Aplicación web B2B de logística y transporte desarrollada con React y Vite para el trabajo práctico final del curso de Frontend.
+Aplicación web B2B de logística y transporte desarrollada con React y Vite para el trabajo práctico final.
 
 ## Descripción
 
